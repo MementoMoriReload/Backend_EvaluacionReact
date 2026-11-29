@@ -7,9 +7,27 @@
 - [Antonella Gonzalez](https://github.com/Antoogg)
 - [Alexander Valdes](https://github.com/alexanderRaulvaldes)
 
-## Endpoints
+## Información General
 
-#### AuthController
+### Arquitectura
+Frontend React → API Gateway (Puerto 8080) → auth-service (Puerto 8081) y edificio (Puerto 8082) → Base de Datos MySQL **Acceso_db**.
+
+### Documentación Swagger
+
+[Auth-Service Swagger ](http://localhost:8081/doc/swagger-ui/index.html#/)
+
+[Edificio Swagger](http://localhost:8082/doc/swagger-ui/index.html#/)
+
+### Roles
+- Administrador
+- Jefe de Operaciones
+- Supervisor
+- Guardia  
+- Empleado 
+
+## Documentación de Endpoint
+
+#### AuthController 
 #### Registro
 
 ```http
@@ -23,6 +41,7 @@
 | `email` | `string` | **Required**. email|
 | `pass` | `string` | **Required**. contraseña|
 | `rol` | `Rol(enum)` | rol|
+
 
 #### Login
 ```http
@@ -80,13 +99,6 @@
 | `edificioId` | `Long` | **Required**. Id del edificio |
 | `rut` | `Long` | **Required**. RUT de la persona a eliminar|
 
-## Documentación Swagger
-
-[Auth-Service Swagger ](http://localhost:8081/doc/swagger-ui/index.html#/)
-
-
-
- [Edificio Swagger](http://localhost:8082/doc/swagger-ui/index.html#/)
 
 ## 
 
