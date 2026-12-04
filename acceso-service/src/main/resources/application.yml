@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: acceso-service
+server:
+  port: 8084
+  error:
+    include-message: always
+services:
+  edificio:
+    url: ${EDIFICIO_SERVICE_URL:http://localhost:8082}
+  persona:
+    url: ${PERSONA_SERVICE_URL:http://localhost:8083}
+springdoc:
+  swagger-ui:
+    path: /doc/swagger-ui.html

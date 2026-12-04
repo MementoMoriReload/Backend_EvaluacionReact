@@ -12,6 +12,14 @@ spring:
           uri: ${EDIFICIO_SERVICE_URL:http://localhost:8082}
           predicates:
             - Path=/api/v1/edificio/**
+        - id: persona-route
+          uri: ${PERSONA_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/v1/persona/**
+        - id: movimiento-route
+          uri: ${MOVIMIENTO_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/v1/movimiento/**
       globalcors:
         add-to-simple-url-handler-mapping: true
         cors-configurations:
