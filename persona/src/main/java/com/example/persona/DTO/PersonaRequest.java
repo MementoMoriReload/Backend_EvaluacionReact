@@ -3,13 +3,14 @@ package com.example.persona.DTO;
 import com.example.persona.model.Estado;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 public record PersonaRequest(
         @NotBlank(message = "Tienes que agregar un nombre") 
         String nomPersona,
         @NotBlank(message = "Tienes que agregar un RUT") 
         String rut,
-        @NotBlank(message = "Tienes que indicar el estado")
+        @NotNull(message = "Tienes que indicar el estado")
         Estado estado,
         boolean visitante) {
 }

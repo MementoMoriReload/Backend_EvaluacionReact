@@ -21,7 +21,7 @@ public class PersonaClient {
 
     public PersonaResponse guardar(String edificioId, String rut, PersonaRequest body) {
         try {
-            return http.put().uri("/api/v1/personas/{e}/{r}", edificioId, rut)
+            return http.put().uri("/api/v1/persona/{e}/{r}", edificioId, rut)
                     .body(body).retrieve().body(PersonaResponse.class);
         } catch (HttpClientErrorException e) {
             throw new ApiException(HttpStatus.valueOf(e.getStatusCode().value()), "No se pudo registrar la persona");

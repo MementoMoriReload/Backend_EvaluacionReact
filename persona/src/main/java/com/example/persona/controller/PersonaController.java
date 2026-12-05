@@ -38,13 +38,13 @@ public class PersonaController {
         return service.agruparPorEdificio();
     }
 
-    @GetMapping("/{edificio}")
-    public List<PersonaResponse> listarPorEdificio(@PathVariable String edificio) {
-        return service.porEdificio(edificio);
+    @GetMapping("/{edificioId}")
+    public List<PersonaResponse> listarPorEdificio(@PathVariable String edificioId) {
+        return service.porEdificio(edificioId);
     }
 
     @Transactional
-    @PutMapping("/{edificio}/{rut}")
+    @PutMapping("/{edificioId}/{rut}")
     public PersonaResponse guardar(@PathVariable String edificioId, @PathVariable String rut, @Valid @RequestBody PersonaRequest dto){
         return service.guardar(edificioId, rut, dto);
     }

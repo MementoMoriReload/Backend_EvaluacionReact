@@ -16,7 +16,7 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if (ed.count() == 0) return; 
+        if (ed.count() > 0) return; 
             ed.saveAll( List.of(
                     new Edificio("ED001", "Torre Central", 2),
                     new Edificio("ED002", "Edificio Los Condes", 1),

@@ -38,7 +38,7 @@ public class PersonaService {
     }
 
     public List<PersonaResponse> porEdificio(String edificioId) {
-        return repo.findAllByOrderByEdificioIdAscPersonaIdAsc()
+        return repo.findByEdificioIdOrderByPersonaIdAsc(edificioId)
                 .stream()
                 .map(PersonaResponse::new)
                 .toList();

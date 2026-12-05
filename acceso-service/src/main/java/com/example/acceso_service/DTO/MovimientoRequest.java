@@ -3,6 +3,7 @@ package com.example.acceso_service.DTO;
 import com.example.acceso_service.model.TipoMovimiento;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record MovimientoRequest (
@@ -16,7 +17,7 @@ public record MovimientoRequest (
     @NotBlank(message = "Tienes que agregar un edificio")
     String edificioId,
 
-    @NotBlank(message = "Tienes que indicar si es entrada o salida")
+    @NotNull(message = "Tienes que indicar si es entrada o salida")
     TipoMovimiento tipo,
 
     boolean visitante
