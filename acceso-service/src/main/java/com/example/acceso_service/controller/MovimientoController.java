@@ -8,7 +8,7 @@ import com.example.acceso_service.DTO.MovimientoRequest;
 import com.example.acceso_service.DTO.MovimientoResponse;
 import com.example.acceso_service.service.MovimientoService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

@@ -12,7 +12,7 @@ import lombok.Data;
 @NoArgsConstructor
 @Data
 @Entity
-@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"rut"}))
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"edificio_id", "rut"}))
 public class Persona {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

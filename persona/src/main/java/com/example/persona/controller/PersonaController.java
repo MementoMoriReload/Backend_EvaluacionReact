@@ -1,16 +1,14 @@
 package com.example.persona.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.persona.DTO.PersonaRequest;
 import com.example.persona.DTO.PersonaResponse;
 import com.example.persona.service.PersonaService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -22,7 +20,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 
-import org.springframework.http.HttpStatus;
 
 
 @RequiredArgsConstructor
@@ -43,14 +40,12 @@ public class PersonaController {
         return service.porEdificio(edificioId);
     }
 
-    @Transactional
     @PutMapping("/{edificioId}/{rut}")
     public PersonaResponse guardar(@PathVariable String edificioId, @PathVariable String rut, @Valid @RequestBody PersonaRequest dto){
         return service.guardar(edificioId, rut, dto);
     }
 
-    @DeleteMapping("/{edificio}/{rut}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{edificioId}/{rut}")
     public void eliminar(@PathVariable String edificioId, @PathVariable String rut){
         service.eliminar(edificioId, rut);
     }
