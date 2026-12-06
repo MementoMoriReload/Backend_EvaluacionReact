@@ -41,20 +41,23 @@ public class SecurityConfig {
             @Value("${gateway.security.public-paths:/actuator/health}") String[] publicPaths) {
 
         http.csrf(ServerHttpSecurity.CsrfSpec::disable)
-            .cors(cors -> cors.configurationSource(corsConfigurationSource))
-            .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)
-            .formLogin(ServerHttpSecurity.FormLoginSpec::disable);
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
+                .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)
+                .formLogin(ServerHttpSecurity.FormLoginSpec::disable);
 
         if (enabled) {
             http.authorizeExchange(ex -> ex
                     .pathMatchers(HttpMethod.OPTIONS).permitAll()
-                    .pathMatchers("/api/v1/auth/**", "/actuator/health", "/v3/api-docs/**", "/swagger-ui/**").permitAll()
+                    .pathMatchers("/api/v1/auth/**", "/actuator/health", "/v3/api-docs/**", "/swagger-ui/**")
+                    .permitAll()
                     .pathMatchers(publicPaths).permitAll()
                     .pathMatchers(HttpMethod.DELETE, "/api/v1/edificio/**").hasRole("ADMINISTRADOR")
                     .pathMatchers("/api/v1/edificio/**").hasAnyRole("ADMINISTRADOR", "GUARDIA")
+                    .pathMatchers(HttpMethod.DELETE, "/api/v1/persona/**").hasRole("ADMINISTRADOR")
+                    .pathMatchers(HttpMethod.PUT, "/api/v1/persona/**").denyAll()
+                    .pathMatchers("/api/v1/persona/**", "/api/v1/movimiento/**").hasAnyRole("ADMINISTRADOR", "GUARDIA")
                     .anyExchange().authenticated())
-                .oauth2ResourceServer(oauth -> oauth.jwt(jwt ->
-                        jwt.jwtAuthenticationConverter(rolConverter())));
+                    .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(rolConverter())));
         } else {
             http.authorizeExchange(ex -> ex.anyExchange().permitAll());
         }
@@ -70,8 +73,7 @@ public class SecurityConfig {
                 "http://localhost:5173",
                 "http://127.0.0.1:5173",
                 "http://localhost:5500",
-                "http://127.0.0.1:5500"
-        ));
+                "http://127.0.0.1:5500"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

@@ -23,7 +23,7 @@ public class MovimientoService {
         PersonaResponse p = personas.guardar(
             dto.edificioId(),
             dto.rut().trim().toUpperCase(),
-            new PersonaRequest(dto.nomPersona(), dto.rut(), dto.tipo().getEstado(), dto.visitante()));
+            new PersonaRequest(dto.nomPersona(), dto.tipo().getEstado(), dto.visitante()));
         
             return new MovimientoResponse(p.nomPersona() + ": " + dto.tipo().getEtiqueta() + " registrada.", p);
     }

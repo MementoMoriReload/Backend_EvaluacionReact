@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum TipoMovimiento {
-    ADENTRO(Estado.DENTRO, "entrada"),
-    AFUERA(Estado.FUERA, "salida");
+    ADENTRO(Estado.DENTRO, "Entrada"),
+    AFUERA(Estado.FUERA, "Salida");
 
     private final Estado estado;
     private final String etiqueta;
