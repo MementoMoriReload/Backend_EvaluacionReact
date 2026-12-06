@@ -10,7 +10,7 @@
 ## Información General
 
 ### Arquitectura
-Frontend React → API Gateway (Puerto 8080) → auth-service (Puerto 8081) y edificio (Puerto 8082) → Base de Datos MySQL **Acceso_db**.
+Frontend React → API Gateway (Puerto 8080) → auth-service (Puerto 8081) → edificio (Puerto 8082) → persona (Puerto 8083) → acceso-service (Puerto 8084) → Base de Datos MySQL **Acceso_db**.
 
 ### Documentación Swagger
 
@@ -25,7 +25,7 @@ Frontend React → API Gateway (Puerto 8080) → auth-service (Puerto 8081) y ed
 - Guardia  
 - Empleado 
 
-## Documentación de Endpoint
+## Endpoints
 
 #### AuthController 
 #### Registro
@@ -54,52 +54,81 @@ Frontend React → API Gateway (Puerto 8080) → auth-service (Puerto 8081) y ed
 | `password` | `string` | **Required**. Contraseña|
 
 #### EdificioController
-#### Registrar Movimiento
-
-```http
-  POST /api/v1/edificio
-```
-
-| Parameter | Type     | Description                |
-| :-------- | :------- | :------------------------- |
-| `nomPersona` | `string` | **Required**. Nombre|
-| `rut` | `string` | **Required**. RUT|
-| `edificioId` | `string` | **Required**. ID de Edificio|
-| `tipo` | `TipoMovimiento(enum)` |  **Required**. Tipo de movimiento (Entrada o Salida)|
-| `visitante` | `boolean` |  Es visitante o empleado|
-#### Listar todos los Edificios
+#### Listar Edificios
 
 ```http
   GET /api/v1/edificio
 ```
 
-#### Listar todas las personas registradas
-
-```http
-  GET /api/v1/edificio/personas
-```
-
-#### Obtener las personas de un edificio
+#### Obtener edificio por ID
 
 ```http
   GET /api/v1/edificio/{id}
 ```
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
-| `edificioId` | `Long` | **Required**. Id del edificio |
+| `id` | `String` | **Required**. ID del edificio |
 
-#### Eliminar cierta persona de un edificio por su RUT
+#### PersonaController
+#### Listar Personas
 
 ```http
-  DELETE /api/v1/user/{id}/
+  GET /api/v1/persona
+```
+
+#### Listar Personas por Edificio
+```http
+  GET /api/v1/persona/{edificioId}
+```
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `edificioId` | `String` | **Required**. ID del edificio |
+
+#### Listar Personas por Edificio
+```http
+  GET /api/v1/persona/{edificioId}
+```
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `edificioId` | `String` | **Required**. ID del edificio |
+
+#### Crear o actualizar Persona por Edificio
+```http
+  PUT /api/v1/persona/{edificioId}/{rut}
+```
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `edificioId` | `String` | **Required**. ID del edificio |
+| `rut` | `String` | **Required**. RUT de la persona |
+| `nomPersona` | `String` | **Required**. Nombre de la persona|
+| `estado` | `Estado(enum)` | **Required**. Estado de la persona|
+| `visitante` | `Boolean` | **Required**. Es o no es Visitante|
+
+#### Eliminar persona de un edificio por su RUT
+
+```http
+  DELETE /api/v1/persona/{edificioId}/{rut}
 ```
 
 | Parameter | Type     | Description                |
 | :-------- | :------- | :------------------------- |
-| `edificioId` | `Long` | **Required**. Id del edificio |
-| `rut` | `Long` | **Required**. RUT de la persona a eliminar|
+| `edificioId` | `String` | **Required**. Id del edificio |
+| `rut` | `String` | **Required**. RUT de la persona|
 
 
+
+#### PersonaController
+#### Listar Personas por Edificio
+```http
+  POST /api/v1/movimiento
+```
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `nomPersona` | `String` | **Required**. Nombre de la persona|
+| `rut` | `String` | **Required**. RUT de la persona|
+| `edificioId` | `String` | **Required**. ID del edificio|
+| `tipo` | `TipoMovimiento(enum)` | **Required**. tipo de Movimiento de la persona|
+| `visitante` | `Boolean` | **Required**. Es o no es Visitante|
 ## 
 
 ![Logo](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Logo_DuocUC.svg/1280px-Logo_DuocUC.svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail)
