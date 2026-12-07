@@ -48,16 +48,14 @@ public class SecurityConfig {
         if (enabled) {
             http.authorizeExchange(ex -> ex
                     .pathMatchers(HttpMethod.OPTIONS).permitAll()
-                    .pathMatchers("/api/v1/auth/**", "/actuator/health", "/v3/api-docs/**", "/swagger-ui/**")
+                    .pathMatchers("/api/auth/**", "/actuator/health", "/v3/api-docs/**", "/swagger-ui/**","/webjars/**")
                     .permitAll()
                     .pathMatchers(publicPaths).permitAll()
-                    .pathMatchers(HttpMethod.POST, "/api/v1/edificio/**").hasRole("ADMINISTRADOR")
-                    .pathMatchers(HttpMethod.PUT, "/api/v1/edificio/**").hasRole("ADMINISTRADOR")
-                    .pathMatchers(HttpMethod.DELETE, "/api/v1/edificio/**").hasRole("ADMINISTRADOR")
-                    .pathMatchers("/api/v1/edificio/**").hasAnyRole("ADMINISTRADOR", "GUARDIA")
-                    .pathMatchers(HttpMethod.DELETE, "/api/v1/persona/**").hasRole("ADMINISTRADOR")
-                    .pathMatchers(HttpMethod.PUT, "/api/v1/persona/**").denyAll()
-                    .pathMatchers("/api/v1/persona/**", "/api/v1/movimiento/**").hasAnyRole("ADMINISTRADOR", "GUARDIA")
+                    .pathMatchers(HttpMethod.DELETE, "/api/edificios/**").hasRole("ADMINISTRADOR")
+                    .pathMatchers("/api/edificios/**").hasAnyRole("ADMINISTRADOR", "GUARDIA")
+                    .pathMatchers(HttpMethod.DELETE, "/api/personas/**").hasRole("ADMINISTRADOR")
+                    .pathMatchers(HttpMethod.PUT, "/api/personas/**").denyAll()
+                    .pathMatchers("/api/personas/**", "/api/movimientos/**").hasAnyRole("ADMINISTRADOR", "GUARDIA")
                     .anyExchange().authenticated())
                     .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(rolConverter())));
         } else {

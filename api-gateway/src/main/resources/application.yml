@@ -3,38 +3,36 @@ spring:
     name: gateway
   cloud:
     gateway:
+      default-filters:
+        - RemoveResponseHeader=X-Powered-By
       routes:
         - id: auth-service-route
           uri: ${AUTH_SERVICE_URL:http://localhost:8081}
           predicates:
-            - Path=/api/v1/auth/**
+            - Path=/api/auth/**
+          filters:
+            - RewritePath=/api/auth(?<segment>.*), /api/v1/auth$\{segment}
+
         - id: edificio-route
           uri: ${EDIFICIO_SERVICE_URL:http://localhost:8082}
           predicates:
-            - Path=/api/v1/edificio/**
+            - Path=/api/edificios,/api/edificios/**
+          filters:
+            - RewritePath=/api/edificios(?<segment>.*), /api/v1/edificio$\{segment}
+
         - id: persona-route
           uri: ${PERSONA_SERVICE_URL:http://localhost:8083}
           predicates:
-            - Path=/api/v1/persona/**
+            - Path=/api/personas,/api/personas/**
+          filters:
+            - RewritePath=/api/personas(?<segment>.*), /api/v1/persona$\{segment}
+
         - id: movimiento-route
           uri: ${MOVIMIENTO_SERVICE_URL:http://localhost:8084}
           predicates:
-            - Path=/api/v1/movimiento/**
-      globalcors:
-        add-to-simple-url-handler-mapping: true
-        cors-configurations:
-          "[/**]":
-            allowedOrigins:
-              - ${FRONTEND_URL:http://localhost:5173}
-              - http://127.0.0.1:5500
-              - http://localhost:5500
-            allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - DELETE
-              - OPTIONS
-            allowedHeaders: "*"
+            - Path=/api/movimientos,/api/movimientos/**
+          filters:
+            - RewritePath=/api/movimientos(?<segment>.*), /api/v1/movimiento$\{segment}
 
 server:
   port: 8080
@@ -45,5 +43,5 @@ gateway:
     jwt-secret: ${JWT_SECRET:miClaveSecretaParaJWT1234567890123456789012345678901234567890}
     public-paths:
       - /actuator/health
-      - /api/v1/auth/login
-      - /api/v1/auth/registro
+      - /api/auth/login
+      - /api/auth/registro
