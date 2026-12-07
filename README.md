@@ -1,4 +1,3 @@
-
 # Proyecto de Control de Asistencia - Acceso Seguro (Backend)
 
 ## Integrantes
@@ -6,13 +5,16 @@
 - [Jose Corredor](https://github.com/MementoMoriReload)
 - [Antonella Gonzalez](https://github.com/Antoogg)
 - [Alexander Valdes](https://github.com/alexanderRaulvaldes)
+---
 
 ## Información General
 
-[Repositorio Frontend](https://github.com/Antoogg/Evaluacion-Pagina-React)
+- [Repositorio Frontend](https://github.com/Antoogg/Evaluacion-Pagina-React)
+
 
 ### Arquitectura
-Frontend React → API Gateway (8080) → [Auth (8081) | Edificio (8082) | Persona (8083) | Acceso (8084)] → MySQL (**Acceso_db**)
+`Frontend React (Puerto 5173)` → `API Gateway (Puerto 8080)` → `auth-service (Puerto 8081)` y `edificio (Puerto 8082)` → `Base de Datos MySQL (Acceso_db)`
+
 
 
 ### Documentación Swagger
@@ -31,6 +33,7 @@ Frontend React → API Gateway (8080) → [Auth (8081) | Edificio (8082) | Perso
 - Supervisor
 - Guardia  
 - Empleado 
+---
 
 ## Instalación
 1. Clona el repositorio
@@ -46,6 +49,8 @@ Frontend React → API Gateway (8080) → [Auth (8081) | Edificio (8082) | Perso
     - persona (Puerto 8083)
     - acceso-service (Puerto 8084)
     - api-gateway (Puerto 8080)
+
+---
 
 ## Endpoints
 
@@ -117,6 +122,7 @@ Frontend React → API Gateway (8080) → [Auth (8081) | Edificio (8082) | Perso
   }
 }
 ```
+---
 
 #### EdificioController
 #### Listar Edificios
@@ -152,6 +158,8 @@ Frontend React → API Gateway (8080) → [Auth (8081) | Edificio (8082) | Perso
   "cantidad": 0
 }
 ```
+---
+
 #### PersonaController
 #### Listar Personas, agrupadas por edificio
 
@@ -256,7 +264,7 @@ Frontend React → API Gateway (8080) → [Auth (8081) | Edificio (8082) | Perso
 | `edificioId` | `String` | **Required**. Id del edificio |
 | `rut` | `String` | **Required**. RUT de la persona|
 
-
+---
 
 #### MovimientoController
 #### Registrar entrada o salida de una persona en un edificio
@@ -296,7 +304,6 @@ Frontend React → API Gateway (8080) → [Auth (8081) | Edificio (8082) | Perso
   }
 }
 ```
-
+---
 
 ![Logo](https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Logo_DuocUC.svg/1280px-Logo_DuocUC.svg.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail)
-
