@@ -158,6 +158,69 @@
   "cantidad": 0
 }
 ```
+
+#### Crear edificio
+```http
+  POST /api/v1/edificio
+```
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `edificioId` | `String` | **Required**. ID del edificio |
+| `nomEdificio` | `String` | **Required**. Nombre del edificio |
+| `cantidad` | `Integer` | **Required**. Cantidad de personas  |
+
+#### Cuerpo de la petición
+```json
+{
+  "edificioId": "string",
+  "nomEdificio": "string",
+  "cantidad": 0
+}
+```
+
+#### Respuesta
+```json
+{
+  "edificioId": "string",
+  "nomEdificio": "string",
+  "cantidad": 0
+}
+```
+
+#### Actualizar edificio por ID
+```http
+  PUT /api/v1/edificio/{id}
+```
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `id` | `String` | **Required**. ID del edificio |
+| `nomEdificio` | `String` | **Required**. Nombre del edificio |
+| `cantidad` | `Integer` | **Required**. Cantidad de personas |
+
+#### Cuerpo de la petición
+```json
+{
+  "nomEdificio": "string",
+  "cantidad": 0
+}
+```
+
+#### Respuesta
+```json
+{
+  "edificioId": "string",
+  "nomEdificio": "string",
+  "cantidad": 0
+}
+```
+
+#### Eliminar edificio por ID
+```http
+  DELETE /api/v1/edificio/{id}
+```
+| Parameter | Type     | Description                |
+| :-------- | :------- | :------------------------- |
+| `id` | `String` | **Required**. ID del edificio |
 ---
 
 #### PersonaController

@@ -51,6 +51,8 @@ public class SecurityConfig {
                     .pathMatchers("/api/v1/auth/**", "/actuator/health", "/v3/api-docs/**", "/swagger-ui/**")
                     .permitAll()
                     .pathMatchers(publicPaths).permitAll()
+                    .pathMatchers(HttpMethod.POST, "/api/v1/edificio/**").hasRole("ADMINISTRADOR")
+                    .pathMatchers(HttpMethod.PUT, "/api/v1/edificio/**").hasRole("ADMINISTRADOR")
                     .pathMatchers(HttpMethod.DELETE, "/api/v1/edificio/**").hasRole("ADMINISTRADOR")
                     .pathMatchers("/api/v1/edificio/**").hasAnyRole("ADMINISTRADOR", "GUARDIA")
                     .pathMatchers(HttpMethod.DELETE, "/api/v1/persona/**").hasRole("ADMINISTRADOR")
